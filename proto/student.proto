@@ -6,7 +6,10 @@ option go_package = "./studentpb";
 
 service StudentService {
   rpc GetStudent (StudentRequest) returns (StudentResponse);
+  rpc ListStudents (Empty) returns (StudentListResponse);
 }
+
+message Empty {}
 
 message StudentRequest {
   int32 id = 1;
@@ -17,4 +20,9 @@ message StudentResponse {
   string name = 2;
   string major = 3;
   string email = 4;
+  string phone = 5;
+}
+
+message StudentListResponse {
+  repeated StudentResponse student = 1;
 }
